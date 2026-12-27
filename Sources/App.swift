@@ -232,14 +232,28 @@ struct LightTab: View {
     @AppStorage("speed") private var speed = 3.0
     @AppStorage("direction") private var direction = 0
     @AppStorage("rainbow") private var rainbow = true
-    @State private var color = Color.red
+    @AppStorage("color") private var hex = "FF0000"
+
+    /// Escolher uma cor desliga o arco-íris, senão o teclado a ignora.
+    private var color: Binding<Color> {
+        Binding(get: {
+            let v = Int(hex, radix: 16) ?? 0xFF0000
+            return Color(.sRGB, red: Double(v >> 16 & 0xFF) / 255, green: Double(v >> 8 & 0xFF) / 255,
+                         blue: Double(v & 0xFF) / 255)
+        }, set: { new in
+            guard let c = NSColor(new).usingColorSpace(.sRGB) else { return }
+            let next = String(format: "%02X%02X%02X", Int(c.redComponent * 255 + 0.5),
+                              Int(c.greenComponent * 255 + 0.5), Int(c.blueComponent * 255 + 0.5))
+            if next != hex { hex = next; rainbow = false }
+        })
+    }
 
     static let modes = ["Desligado", "Cor fixa", "Acende ao tocar", "Apaga ao tocar", "Cintilante", "Chuva",
                         "Colorido", "Respiração", "Espectro", "Para fora", "Rolagem", "Ondulação", "Rotação",
                         "Explosão", "Lançamento", "Ondas na água", "Fluxo", "Pulsação", "Inclinação", "Vaivém"]
 
     private var settings: LightSettings {
-        let c = NSColor(color).usingColorSpace(.sRGB) ?? .red
+        let c = NSColor(color.wrappedValue).usingColorSpace(.sRGB) ?? .red
         return LightSettings(mode: mode, brightness: brightness, speed: speed, direction: direction,
                              rainbow: rainbow, color: (c.redComponent, c.greenComponent, c.blueComponent))
     }
@@ -259,9 +273,9 @@ struct LightTab: View {
                 Text("Esquerda").tag(0); Text("Baixo").tag(1); Text("Cima").tag(2); Text("Direita").tag(3)
             }
             Toggle("Arco-íris", isOn: $rainbow)
-            ColorPicker("Cor", selection: $color, supportsOpacity: false).disabled(rainbow)
+            ColorPicker("Cor", selection: color, supportsOpacity: false)
             Button("Aplicar") {
-                let c = NSColor(color).usingColorSpace(.sRGB) ?? .red
+                let c = NSColor(color.wrappedValue).usingColorSpace(.sRGB) ?? .red
                 let packet = Packets.light(mode: UInt8(mode), r: UInt8(c.redComponent * 255),
                                            g: UInt8(c.greenComponent * 255), b: UInt8(c.blueComponent * 255),
                                            rainbow: rainbow, brightness: Int(brightness),
@@ -354,6 +368,16 @@ struct AK820App: App {
         // Modo terminal, usado nos testes: AK820 --clock
         if CommandLine.arguments.contains("--clock") {
             do { try Keyboard().syncClock(); print("OK: relógio acertado, teclado confirmou."); exit(0) }
+            catch { print("ERRO: \(error.localizedDescription)"); exit(1) }
+        }
+        // AK820 --cor RRGGBB [efeito]: aplica uma cor sem arco-íris.
+        let args = CommandLine.arguments
+        if let i = args.firstIndex(of: "--cor"), args.count > i + 1, let v = Int(args[i + 1], radix: 16) {
+            let mode = args.count > i + 2 ? UInt8(args[i + 2]) ?? 1 : 1
+            let packet = Packets.light(mode: mode, r: UInt8(v >> 16 & 0xFF), g: UInt8(v >> 8 & 0xFF),
+                                       b: UInt8(v & 0xFF), rainbow: false, brightness: 5,
+                                       speed: mode == 7 ? 0 : 3, direction: 0)
+            do { try Keyboard().setLight(packet); print("OK: teclado confirmou."); exit(0) }
             catch { print("ERRO: \(error.localizedDescription)"); exit(1) }
         }
         NSApplication.shared.setActivationPolicy(.regular)

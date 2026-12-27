@@ -1,29 +1,58 @@
 # AK820 Control
 
-App simples para macOS que controla o teclado AJAZZ AK820 Pro (USB `0C45:8009`, somente com cabo).
+Projeto pessoal: um app simples para **macOS** que controla o teclado mecânico AJAZZ AK820 Pro.
 
-## O que faz
-- **Tela:** monta slides com várias imagens e GIFs, envia para o display 128×128 (até 140 quadros), salva como GIF e acerta o relógio.
-- **Iluminação:** efeitos, brilho, velocidade, direção e cor, com uma simulação visual do teclado.
-- **Macros:** grava teclas digitadas e associa a uma tecla.
+## Objetivo
 
-## Compilar
-Requer macOS 14 ou mais novo e as ferramentas de linha de comando do Xcode.
+O software do teclado não atende bem no Mac. A ideia aqui é reunir, em um app nativo e direto, as funções que mais uso: a telinha, a iluminação e as macros.
+
+Não é um produto nem pretende cobrir tudo o que o teclado faz.
+
+## Funcionalidades
+
+- **Tela:** monta slides com várias imagens e GIFs, define a ordem e a duração, mostra a prévia animada, envia para o display 128×128 (até 140 quadros), salva como GIF e acerta o relógio.
+- **Iluminação:** efeitos, brilho, velocidade, direção e cor, com um teclado desenhado que simula cada efeito.
+- **Macros:** grava o que você digita e associa a uma tecla.
+
+## Requisitos
+
+- macOS 14 ou mais novo (feito em um Mac com Apple Silicon).
+- Ferramentas de linha de comando do Xcode (`xcode-select --install`).
+- AJAZZ AK820 Pro (USB `0C45:8009`) ligado **por cabo**. Bluetooth e receptor 2,4 GHz não são suportados.
+
+## Como usar
 
 ```bash
+git clone https://github.com/catureba/AK820-menager.git
+cd AK820-menager
 sh build.sh
 open "build/AK820 Control.app"
 ```
 
+## Estado atual
+
+| Função | Testada no teclado |
+|---|---|
+| Acerto do relógio | Sim (comando confirmado pelo teclado) |
+| Cor fixa | Sim |
+| Envio de imagens e slides | Ainda não |
+| Gravação de macros | Ainda não |
+
 ## Avisos
+
 - Projeto não oficial, sem vínculo com a AJAZZ. Use por sua conta e risco.
 - Enviar uma imagem substitui a que está no teclado.
-- Salvar macros regrava a camada principal: remapeamentos feitos em outros programas voltam ao padrão.
+- Salvar macros regrava a camada principal de teclas: remapeamentos feitos em outros programas voltam ao padrão.
 - A prévia da iluminação é uma aproximação.
-- Testado no teclado: acerto do relógio e envio de iluminação. O envio de slides e de macros ainda não foi validado.
+- O app não altera o brilho da telinha; o ajuste de brilho vale para as luzes das teclas.
 
 ## Créditos
-O protocolo vem da engenharia reversa de projetos sob licença MIT:
+
+O protocolo USB vem da engenharia reversa feita por projetos sob licença MIT:
 [hcristosm/ak820-linux](https://github.com/hcristosm/ak820-linux),
 [gha-projects/ak820-mac](https://github.com/gha-projects/ak820-mac) e
 [Twyx22/ak820-center](https://github.com/Twyx22/ak820-center).
+
+## Licença
+
+[MIT](LICENSE)
