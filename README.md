@@ -10,7 +10,7 @@ Não é um produto nem pretende cobrir tudo o que o teclado faz.
 
 ## Funcionalidades
 
-- **Tela:** monta slides com várias imagens e GIFs, define a ordem e a duração, mostra a prévia animada, envia para o display 128×128 (até 140 quadros), salva como GIF e acerta o relógio.
+- **Tela:** monta slides com várias imagens e GIFs, define a ordem e a duração, mostra a prévia animada, envia para o display 128×128 (até 140 quadros), salva como GIF, mostra data e hora no topo (fixas no momento do envio) e acerta o relógio.
 - **Iluminação:** efeitos, brilho, velocidade, direção e cor, com um teclado desenhado que simula cada efeito.
 - **Macros:** grava o que você digita e associa a uma tecla.
 
@@ -63,4 +63,4 @@ O protocolo USB vem da engenharia reversa feita por projetos sob licença MIT:
 
 ## Licença
 
-[MIT](LICENSE)
+Código sob [MIT](LICENSE). A logo da Umbu, usada como ícone, não está coberta por essa licença.

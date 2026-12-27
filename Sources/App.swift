@@ -11,6 +11,17 @@ struct ScreenImage {
     var images: [CGImage] = []
     var truncated = false
 
+    /// Pixels RGBA -> RGB565 little-endian, o formato da tela.
+    static func rgb565(_ rgba: [UInt8]) -> [UInt8] {
+        var frame = [UInt8]()
+        frame.reserveCapacity(32768)
+        for p in stride(from: 0, to: rgba.count, by: 4) {
+            let v = (UInt16(rgba[p] & 0xF8) << 8) | (UInt16(rgba[p + 1] & 0xFC) << 3) | UInt16(rgba[p + 2] >> 3)
+            frame.append(UInt8(v & 0xFF)); frame.append(UInt8(v >> 8))
+        }
+        return frame
+    }
+
     static func load(_ url: URL, whole: Bool = false) throws -> ScreenImage {
         guard let src = CGImageSourceCreateWithURL(url as CFURL, nil), CGImageSourceGetCount(src) > 0
         else { throw KeyboardError(message: "Não consegui ler essa imagem.") }
@@ -35,14 +46,8 @@ struct ScreenImage {
                 ctx.draw(image, in: CGRect(x: (128 - w) / 2, y: (128 - h) / 2, width: w, height: h))
                 return ctx.makeImage()
             }
-            var frame = [UInt8]()
-            frame.reserveCapacity(32768)
-            for p in stride(from: 0, to: rgba.count, by: 4) {
-                let v = (UInt16(rgba[p] & 0xF8) << 8) | (UInt16(rgba[p + 1] & 0xFC) << 3) | UInt16(rgba[p + 2] >> 3)
-                frame.append(UInt8(v & 0xFF)); frame.append(UInt8(v >> 8))
-            }
             guard let drawn else { continue }
-            out.frames.append(frame)
+            out.frames.append(rgb565(rgba))
             out.images.append(drawn)
             let props = CGImageSourceCopyPropertiesAtIndex(src, i, nil) as? [CFString: Any]
             let gif = props?[kCGImagePropertyGIFDictionary] as? [CFString: Any]
