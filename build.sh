@@ -28,10 +28,15 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
 <key>CFBundleName</key><string>AK820 Control</string>
 <key>CFBundleIconFile</key><string>Icone</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.3.0</string>
+<key>CFBundleShortVersionString</key><string>0.3.1</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 EOF
-codesign --force --sign - "$APP"
+# SIGN_IDENTITY="Developer ID Application" assina para distribuição; sem ela, assinatura local.
+if [ -n "$SIGN_IDENTITY" ]; then
+  codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$APP"
+else
+  codesign --force --sign - "$APP"
+fi
 echo "Pronto: $APP"
