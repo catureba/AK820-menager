@@ -1,0 +1,17 @@
+# Ao enviar uma tag v*, compila o app e publica o .zip em Releases.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build.sh
+      - run: ditto -c -k --keepParent "build/AK820 Control.app" AK820-Control-mac.zip
+      - run: gh release create "$GITHUB_REF_NAME" AK820-Control-mac.zip --title "AK820 Control $GITHUB_REF_NAME" --notes-file .github/notas-release.md
+        env:
+          GH_TOKEN: ${{ github.token }}

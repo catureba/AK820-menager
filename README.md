@@ -14,13 +14,21 @@ Não é um produto nem pretende cobrir tudo o que o teclado faz.
 - **Iluminação:** efeitos, brilho, velocidade, direção e cor, com um teclado desenhado que simula cada efeito.
 - **Macros:** grava o que você digita e associa a uma tecla.
 
+## Baixar
+
+**[Baixar o AK820 Control para Mac](https://github.com/catureba/AK820-menager/releases/latest/download/AK820-Control-mac.zip)** (Apple Silicon e Intel)
+
+1. Abra o `.zip` e arraste **AK820 Control** para a pasta Aplicativos.
+2. Abra o app. O macOS vai bloquear, porque ele não é assinado com uma conta de desenvolvedor da Apple.
+3. Em **Ajustes do Sistema → Privacidade e Segurança**, clique em **Abrir Mesmo Assim**.
+
 ## Requisitos
 
 - macOS 14 ou mais novo (feito em um Mac com Apple Silicon).
-- Ferramentas de linha de comando do Xcode (`xcode-select --install`).
+- Para compilar: ferramentas de linha de comando do Xcode (`xcode-select --install`).
 - AJAZZ AK820 Pro (USB `0C45:8009`) ligado **por cabo**. Bluetooth e receptor 2,4 GHz não são suportados.
 
-## Como usar
+## Compilar do código
 
 ```bash
 git clone https://github.com/catureba/AK820-menager.git
