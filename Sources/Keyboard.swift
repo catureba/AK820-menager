@@ -197,7 +197,20 @@ final class Keyboard {
         try send(d, Packets.command(0xF0))
     }
 
+    /// Imagens e slides (tela de animação).
     func uploadScreen(_ data: [UInt8], progress: @escaping (Double) -> Void) throws {
+        try upload(data, command: 0x72, sub: 1, progress: progress)
+    }
+
+    /// Fundo da tela do relógio: um único quadro RGB565, sem cabeçalho.
+    /// O tamanho é fixo porque a memória seguinte guarda os ícones do teclado.
+    func uploadClockBackground(_ frame: [UInt8], progress: @escaping (Double) -> Void) throws {
+        guard frame.count == 32768 else { throw KeyboardError(message: "O fundo do relógio precisa ter 128x128.") }
+        try upload(frame, command: 0x38, sub: 0, progress: progress)
+    }
+
+    private func upload(_ data: [UInt8], command: UInt8, sub: UInt8,
+                        progress: @escaping (Double) -> Void) throws {
         let config = try device(usagePage: 0xFF13)
         let bulk = try device(usagePage: 0xFF68)
 
@@ -217,7 +230,7 @@ final class Keyboard {
 
         let blocks = data.count / 4096
         try confirmed(config, Packets.command(0x18))
-        try confirmed(config, Packets.command(0x72, sub: 1, count: blocks))
+        try confirmed(config, Packets.command(command, sub: sub, count: blocks))
         for i in 0..<blocks {
             ack.pointee = false
             let chunk = Array(data[i * 4096..<(i + 1) * 4096])

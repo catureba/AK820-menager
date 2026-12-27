@@ -28,7 +28,7 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
 <key>CFBundleName</key><string>AK820 Control</string>
 <key>CFBundleIconFile</key><string>Icone</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.2.1</string>
+<key>CFBundleShortVersionString</key><string>0.3.0</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>

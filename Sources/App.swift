@@ -385,6 +385,17 @@ struct AK820App: App {
             do { try Keyboard().setLight(packet); print("OK: teclado confirmou."); exit(0) }
             catch { print("ERRO: \(error.localizedDescription)"); exit(1) }
         }
+        // AK820 --fundo imagem: grava o fundo do relógio e acerta a hora.
+        if let i = args.firstIndex(of: "--fundo"), args.count > i + 1 {
+            do {
+                let image = try ScreenImage.load(URL(fileURLWithPath: args[i + 1]))
+                guard let frame = image.frames.first else { throw KeyboardError(message: "Imagem inválida.") }
+                let keyboard = Keyboard()
+                try keyboard.uploadClockBackground(frame) { print(String(format: "%.0f%%", $0 * 100)) }
+                try keyboard.syncClock()
+                print("OK: fundo gravado e relógio acertado."); exit(0)
+            } catch { print("ERRO: \(error.localizedDescription)"); exit(1) }
+        }
         NSApplication.shared.setActivationPolicy(.regular)
     }
     var body: some Scene {

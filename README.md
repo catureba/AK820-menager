@@ -10,7 +10,8 @@ Não é um produto nem pretende cobrir tudo o que o teclado faz.
 
 ## Funcionalidades
 
-- **Tela:** monta slides com várias imagens e GIFs, define a ordem e a duração, mostra a prévia animada, envia para o display 128×128 (até 140 quadros), salva como GIF, mostra data e hora no topo (fixas no momento do envio) e acerta o relógio.
+- **Tela:** monta slides com várias imagens e GIFs, define a ordem e a duração, mostra a prévia animada, envia para o display 128×128 (até 140 quadros), salva como GIF e acerta o relógio.
+- **Tela do menu:** com a opção marcada, a imagem vira o fundo da tela do relógio do teclado. A hora anda sozinha, sem o app aberto. A posição da data e da hora é fixa, e o fundo original não pode ser recuperado.
 - **Iluminação:** efeitos, brilho, velocidade, direção e cor, com um teclado desenhado que simula cada efeito.
 - **Macros:** grava o que você digita e associa a uma tecla.
 
@@ -43,6 +44,7 @@ open "build/AK820 Control.app"
 |---|---|
 | Acerto do relógio | Sim (comando confirmado pelo teclado) |
 | Cor fixa | Sim |
+| Imagem na tela do menu | Sim |
 | Envio de imagens e slides | Ainda não |
 | Gravação de macros | Ainda não |
 
